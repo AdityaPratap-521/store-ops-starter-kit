@@ -1,31 +1,37 @@
+
 [project]
 name = "store-ops-starter-kit"
 version = "0.1.0"
-description = "Mock e-commerce platform and starter kit for Express Analytics Agentic Systems take-home assignments."
+description = "Agentic AI system for e-commerce business diagnosis, policy-controlled actions, human approval, and verified execution."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",
     "pydantic>=2.10.0",
     "uvicorn>=0.32.0",
+    "httpx>=0.29.0",
+    "langgraph>=1.3.4",
+    "langchain-groq>=1.2.1",
+    "pandas>=3.1.2",
+    "python-dotenv>=1.2.4",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "httpx>=0.28.0",
     "pytest>=8.3.0",
     "ruff>=0.8.0",
 ]
 
 [project.scripts]
 store-api = "store_api.app:run"
+store-agent = "agent.main:main"
 
 [build-system]
 requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["store_api"]
+packages = ["store_api", "agent"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -56,7 +62,7 @@ extend-select = [
 max-complexity = 10
 
 [tool.ruff.lint.isort]
-known-first-party = ["store_api"]
+known-first-party = ["store_api", "agent"]
 
 [tool.ruff.lint.pylint]
 max-args = 7
